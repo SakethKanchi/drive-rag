@@ -11,6 +11,23 @@
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "^0.8.19",
 		"vitest": "~3.2.0",
-		"wrangler": "^4.45.1"
+		"wrangler": "^4.45.2"
+	},
+	"dependencies": {
+		"@discordjs/rest": "^2.6.0",
+		"axios": "^1.13.1",
+		"cloudflare": "^5.2.0",
+		"discord-api-types": "^0.38.32",
+		"discord.js": "^14.24.2",
+		"dotenv": "^17.2.3",
+		"google-auth-library": "^10.4.2",
+		"googleapis": "^126.0.1",
+		"mammoth": "^1.11.0",
+		"node-fetch": "^3.3.2",
+		"open": "^9.1.0",
+		"openai": "^4.104.0",
+		"pdf-parse": "^2.4.5",
+		"tslib": "^2.8.1",
+		"xlsx": "^0.18.5"
 	}
 }

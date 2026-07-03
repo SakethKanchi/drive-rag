@@ -1,0 +1,7 @@
+npx wrangler vectorize create-metadata-index drive-index --property-name=filename --type=string
+npx wrangler vectorize create-metadata-index drive-index --property-name=mimeType --type=string
+npx wrangler vectorize create-metadata-index drive-index --property-name=chunkIndex --type=string
+npx wrangler vectorize create-metadata-index drive-index --property-name=preview --type=string
+
+
+ npx wrangler vectorize list-metadata-index drive-index   

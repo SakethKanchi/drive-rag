@@ -1,0 +1,5 @@
+# Copy to `.dev.vars` and fill in your own Cloudflare credentials (BYOK).
+# `.dev.vars` is gitignored and used by `wrangler dev` for local development.
+# For production, use `npx wrangler secret put CLOUDFLARE_ACCOUNT_ID` / `... CLOUDFLARE_API_TOKEN`.
+CLOUDFLARE_ACCOUNT_ID=your-cloudflare-account-id
+CLOUDFLARE_API_TOKEN=your-cloudflare-api-token

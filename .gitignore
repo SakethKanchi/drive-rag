@@ -165,3 +165,8 @@ dist
 .env*
 !.env.example
 .wrangler/
+
+# Secrets / credentials (never commit)
+secrets/
+bot/env.txt
+.dev.vars
