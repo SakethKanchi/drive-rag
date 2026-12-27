@@ -1,7 +1,4 @@
-import dotenv from "dotenv";
-import fetch from "node-fetch";
-
-dotenv.config();
+import { queryVectorize } from "./shared.mjs";
 
 const { CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, VECTORIZE_INDEX } = process.env;
 
@@ -19,21 +16,8 @@ async function listIngestedFiles() {
     // We'll use a large topK to try to get as many as possible
     const dummyVector = new Array(768).fill(0);
     
-    const url = `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/vectorize/v2/indexes/${VECTORIZE_INDEX}/query`;
-    
     try {
-        const res = await fetch(url, {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${CLOUDFLARE_API_TOKEN}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                vector: dummyVector,
-                topK: 100, // Maximum allowed by Vectorize API
-                includeMetadata: true,
-            }),
-        });
+        const res = await queryVectorize(dummyVector, 100);
 
         const data = await res.json();
 

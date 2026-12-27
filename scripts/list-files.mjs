@@ -1,21 +1,6 @@
-import fs from "fs";
-import dotenv from "dotenv";
-import { google } from "googleapis";
+import { createDrive } from "./shared.mjs";
 
-dotenv.config();
-
-const creds = JSON.parse(fs.readFileSync("./secrets/drive-oauth.json", "utf8"));
-const token = JSON.parse(fs.readFileSync("./secrets/token.json", "utf8"));
-
-const conf = creds.installed || creds.web;
-const { client_id, client_secret, redirect_uris } = conf;
-const redirectUri = (redirect_uris && redirect_uris.length > 0)
-    ? redirect_uris[0]
-    : "http://localhost";
-
-const auth = new google.auth.OAuth2(client_id, client_secret, redirectUri);
-auth.setCredentials(token);
-const drive = google.drive({ version: "v3", auth });
+const drive = createDrive();
 
 async function listFilesInFolder() {
     const folderId = process.env.DRIVE_FOLDER_ID;

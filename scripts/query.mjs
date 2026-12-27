@@ -1,10 +1,8 @@
-import dotenv from "dotenv";
 import fetch from "node-fetch";
 import readline from "readline";
+import { queryVectorize } from "./shared.mjs";
 
-dotenv.config();
-
-const { CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, VECTORIZE_INDEX } = process.env;
+const { CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN } = process.env;
 
 async function embedText(query) {
     const embedUrl = `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/baai/bge-base-en-v1.5`;
@@ -20,24 +18,8 @@ async function embedText(query) {
     return data.result.data[0];
 }
 
-async function queryVectorize(vector) {
-    const url = `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/vectorize/v2/indexes/${VECTORIZE_INDEX}/query`;
-
-    const body = JSON.stringify({
-        vector,
-        topK: 3,
-        includeMetadata: true,
-    });
-
-    const res = await fetch(url, {
-        method: "POST",
-        headers: {
-            "Authorization": `Bearer ${CLOUDFLARE_API_TOKEN}`,
-            "Content-Type": "application/json",
-        },
-        body,
-    });
-
+async function findMatches(vector) {
+    const res = await queryVectorize(vector, 3);
     const data = await res.json();
 
     if (!data.success) {
@@ -72,7 +54,7 @@ async function run() {
         const vector = await embedText(question);
 
         console.log("🔹 Querying Vectorize...");
-        const matches = await queryVectorize(vector);
+        const matches = await findMatches(vector);
 
         // console.log("🔹 Matches returned:", matches);
 
