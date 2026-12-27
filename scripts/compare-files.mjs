@@ -1,21 +1,7 @@
-import fs from "fs";
-import dotenv from "dotenv";
-import fetch from "node-fetch";
-import { google } from "googleapis";
+import { createDrive, queryVectorize } from "./shared.mjs";
 
-dotenv.config();
-
-const { CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, VECTORIZE_INDEX, DRIVE_FOLDER_ID } = process.env;
-
-// Setup Google Drive
-const creds = JSON.parse(fs.readFileSync("./secrets/drive-oauth.json", "utf8"));
-const token = JSON.parse(fs.readFileSync("./secrets/token.json", "utf8"));
-const conf = creds.installed || creds.web;
-const { client_id, client_secret, redirect_uris } = conf;
-const redirectUri = redirect_uris?.[0] || "http://localhost";
-const auth = new google.auth.OAuth2(client_id, client_secret, redirectUri);
-auth.setCredentials(token);
-const drive = google.drive({ version: "v3", auth });
+const { DRIVE_FOLDER_ID } = process.env;
+const drive = createDrive();
 
 // Recursively collect all files from Drive
 async function collectAllFiles(folderId, allFiles = []) {
@@ -39,21 +25,9 @@ async function collectAllFiles(folderId, allFiles = []) {
 // Query Vectorize to get ingested files
 async function getIngestedFiles() {
     const dummyVector = new Array(768).fill(0);
-    const url = `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/vectorize/v2/indexes/${VECTORIZE_INDEX}/query`;
-    
+
     try {
-        const res = await fetch(url, {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${CLOUDFLARE_API_TOKEN}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                vector: dummyVector,
-                topK: 100,
-                includeMetadata: true,
-            }),
-        });
+        const res = await queryVectorize(dummyVector, 100);
 
         const data = await res.json();
         

@@ -1,27 +1,13 @@
-import fs from "fs";
-import dotenv from "dotenv";
 import fetch from "node-fetch";
 import axios from "axios";
-import { google } from "googleapis";
+import { createDrive } from "./shared.mjs";
 import Cloudflare from "cloudflare";
 import mammoth from "mammoth";
 import * as XLSX from "xlsx";
 import * as pdf from "pdf-parse";
 
 
-dotenv.config();
-
-
-// === Setup OAuth client ===
-const creds = JSON.parse(fs.readFileSync("./secrets/drive-oauth.json", "utf8"));
-const token = JSON.parse(fs.readFileSync("./secrets/token.json", "utf8"));
-const conf = creds.installed || creds.web;
-const { client_id, client_secret, redirect_uris } = conf;
-const redirectUri = redirect_uris?.[0] || "http://localhost";
-
-const auth = new google.auth.OAuth2(client_id, client_secret, redirectUri);
-auth.setCredentials(token);
-const drive = google.drive({ version: "v3", auth });
+const drive = createDrive();
 
 // === Cloudflare config ===
 const { CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, VECTORIZE_INDEX, DRIVE_FOLDER_ID } = process.env;

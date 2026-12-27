@@ -19,11 +19,7 @@ Set these in your shell or `.env` file at the repo root:
 
 ### Install Dependencies
 
-This project does not modify your existing `package.json`. Install the needed packages directly:
-
-```bash
-npm i discord.js @discordjs/rest discord-api-types axios dotenv
-```
+From the repository root, run `npm ci`. The bot uses dependencies already declared in [package.json](../package.json).
 
 ### Register Slash Commands
 
